@@ -111,7 +111,6 @@ ubyte
 udvare
 undraft
 undrafted
-usefixtures
 vendored
 venv
 virtualenv
