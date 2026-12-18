@@ -38,7 +38,7 @@ class FileCache(BaseBackend):
                  extension: str = '',
                  lock: AbstractContextManager[Any] | None = None,
                  serializer: Serializer | str | None = None,
-                 **kwargs: Any) -> None:  # ruff:ignore[unused-method-argument]
+                 **kwargs: Any) -> None:  # ruff:ignore[unused-method-parameter]
         path = Path(cache_name)
         if path.is_absolute():
             resolved = path

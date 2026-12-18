@@ -214,7 +214,7 @@ def test_cached_session_serializer_invalid_object() -> None:
 
 def test_cached_session_serializer_partial_object() -> None:
     class HalfSer:
-        def dumps(self, entry: Any) -> bytes:  # ruff:ignore[no-self-use]
+        def dumps(self, entry: Any) -> bytes:  # ruff:ignore[unused-self]
             del entry
             return b''
 
@@ -224,11 +224,11 @@ def test_cached_session_serializer_partial_object() -> None:
 
 def test_cached_session_serializer_custom_object() -> None:
     class MySer:
-        def dumps(self, entry: Any) -> bytes:  # ruff:ignore[no-self-use]
+        def dumps(self, entry: Any) -> bytes:  # ruff:ignore[unused-self]
             del entry
             return b'x'
 
-        def loads(self, data: bytes) -> Any:  # ruff:ignore[no-self-use]
+        def loads(self, data: bytes) -> Any:  # ruff:ignore[unused-self]
             del data
             return _entry()
 

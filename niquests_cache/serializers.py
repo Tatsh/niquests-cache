@@ -14,7 +14,7 @@ __all__ = ('JSONSerializer', 'PickleSerializer', 'resolve_serializer')
 
 class JSONSerializer:
     """Encodes :class:`CacheEntry` as UTF-8 JSON. Binary ``content`` is base64-encoded."""
-    def dumps(self, entry: CacheEntry) -> bytes:  # ruff:ignore[no-self-use]
+    def dumps(self, entry: CacheEntry) -> bytes:  # ruff:ignore[unused-self]
         """
         Serialise ``entry`` to JSON-encoded bytes.
 
@@ -32,7 +32,7 @@ class JSONSerializer:
         copy['content'] = base64.b64encode(entry['content']).decode()
         return json.dumps(copy).encode()
 
-    def loads(self, data: bytes) -> CacheEntry:  # ruff:ignore[no-self-use]
+    def loads(self, data: bytes) -> CacheEntry:  # ruff:ignore[unused-self]
         """
         Deserialise a JSON-encoded payload.
 
@@ -53,7 +53,7 @@ class JSONSerializer:
 
 class PickleSerializer:
     """Encodes :class:`CacheEntry` using :mod:`pickle`."""
-    def dumps(self, entry: CacheEntry) -> bytes:  # ruff:ignore[no-self-use]
+    def dumps(self, entry: CacheEntry) -> bytes:  # ruff:ignore[unused-self]
         """
         Serialise ``entry`` using :func:`pickle.dumps`.
 
@@ -69,7 +69,7 @@ class PickleSerializer:
         """
         return pickle.dumps(dict(entry))
 
-    def loads(self, data: bytes) -> CacheEntry:  # ruff:ignore[no-self-use]
+    def loads(self, data: bytes) -> CacheEntry:  # ruff:ignore[unused-self]
         """
         Deserialise a pickled payload.
 
